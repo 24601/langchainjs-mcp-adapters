@@ -134,42 +134,40 @@ const client = new MultiServerMCPClient({
   additionalToolNamePrefix: "mcp",
 
   // Server configuration
-  mcpServers: {
-    // adds a STDIO connection to a server named "math"
-    math: {
-      transport: "stdio",
-      command: "npx",
-      args: ["-y", "@modelcontextprotocol/server-math"],
-      // Restart configuration for stdio transport
-      restart: {
-        enabled: true,
-        maxAttempts: 3,
-        delayMs: 1000,
-      },
-    },
-
-    // here's a filesystem server
-    filesystem: {
-      transport: "stdio",
-      command: "npx",
-      args: ["-y", "@modelcontextprotocol/server-filesystem"],
-    },
-
-    // SSE transport example with reconnection configuration
-    weather: {
-      transport: "sse",
-      url: "https://example.com/mcp-weather",
-      headers: {
-        Authorization: "Bearer token123",
-      },
-      useNodeEventSource: true,
-      reconnect: {
-        enabled: true,
-        maxAttempts: 5,
-        delayMs: 2000,
-      },
+  // adds a STDIO connection to a server named "math"
+  math: {
+    transport: "stdio",
+    command: "npx",
+    args: ["-y", "@modelcontextprotocol/server-math"],
+    // Restart configuration for stdio transport
+    restart: {
+      enabled: true,
+      maxAttempts: 3,
+      delayMs: 1000,
     },
   },
+
+  // here's a filesystem server
+  filesystem: {
+    transport: "stdio",
+    command: "npx",
+    args: ["-y", "@modelcontextprotocol/server-filesystem"],
+  },
+
+  // SSE transport example with reconnection configuration
+  weather: {
+    transport: "sse",
+    url: "https://example.com/mcp-weather",
+    headers: {
+      Authorization: "Bearer token123",
+    },
+    useNodeEventSource: true,
+    reconnect: {
+      enabled: true,
+      maxAttempts: 5,
+      delayMs: 2000,
+    },
+  }
 });
 
 const tools = await client.getTools();
